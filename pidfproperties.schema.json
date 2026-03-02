@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "YAGSL PIDF Properties",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["drive", "angle"],
+  "properties": {
+    "drive": {
+      "description": "Drive PIDFfIz constants.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p", "i", "d", "f", "iz"],
+      "properties": {
+        "p": { "type": "number", "description": "Drive P gain." },
+        "i": { "type": "number", "description": "Drive I gain." },
+        "d": { "type": "number", "description": "Drive D gain." },
+        "f": { "type": "number", "description": "Drive feedforward gain." },
+        "iz": { "type": "number", "description": "Drive I-zone." }
+      }
+    },
+    "angle": {
+      "description": "Angle PIDFfIz constants.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p", "i", "d", "f", "iz"],
+      "properties": {
+        "p": { "type": "number", "description": "Angle P gain." },
+        "i": { "type": "number", "description": "Angle I gain." },
+        "d": { "type": "number", "description": "Angle D gain." },
+        "f": { "type": "number", "description": "Angle feedforward gain." },
+        "iz": { "type": "number", "description": "Angle I-zone." }
+      }
+    }
+  }
+}

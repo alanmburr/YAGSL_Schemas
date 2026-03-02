@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "YAGSL Physical Properties",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "optimalVoltage",
+    "robotMass",
+    "wheelGripCoefficientOfFriction",
+    "currentLimit",
+    "conversionFactors",
+    "rampRate"
+  ],
+  "properties": {
+    "optimalVoltage": {
+      "type": "number",
+      "description": "Optimal operating voltage in volts."
+    },
+    "robotMass": {
+      "type": "number",
+      "description": "Robot mass in pounds (lb)."
+    },
+    "wheelGripCoefficientOfFriction": {
+      "type": "number",
+      "description": "Dimensionless coefficient of friction for wheel grip."
+    },
+    "currentLimit": {
+      "description": "Motor current limits.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["drive", "angle"],
+      "properties": {
+        "drive": {
+          "type": "number",
+          "description": "Drive motor current limit in amps."
+        },
+        "angle": {
+          "type": "number",
+          "description": "Angle motor current limit in amps."
+        }
+      }
+    },
+    "conversionFactors": {
+      "description": "Motor conversion factors.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angle", "drive"],
+      "properties": {
+        "angle": {
+          "description": "Angle motor conversion factors.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gearRatio", "factor"],
+          "properties": {
+            "gearRatio": {
+              "type": "number",
+              "description": "Angle gear ratio as n:1 (e.g., 21.428571 for 21.428571:1)."
+            },
+            "factor": {
+              "type": "number",
+              "description": "Angle conversion factor (unitless decimal)."
+            }
+          }
+        },
+        "drive": {
+          "description": "Drive motor conversion factors.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["diameter", "gearRatio", "factor"],
+          "properties": {
+            "diameter": {
+              "type": "number",
+              "description": "Wheel diameter in inches. You *should* account for the width your tread adds."
+            },
+            "gearRatio": {
+              "type": "number",
+              "description": "Drive gear ratio as n:1 (e.g., 8.14 for 8.14:1)."
+            },
+            "factor": {
+              "type": "number",
+              "description": "Drive conversion factor (unitless decimal)."
+            }
+          }
+        }
+      }
+    },
+    "rampRate": {
+      "description": "Open-loop ramp rates.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["drive", "angle"],
+      "properties": {
+        "drive": {
+          "type": "number",
+          "description": "Drive motor open-loop ramp rate in seconds."
+        },
+        "angle": {
+          "type": "number",
+          "description": "Angle motor open-loop ramp rate in seconds."
+        }
+      }
+    }
+  }
+}

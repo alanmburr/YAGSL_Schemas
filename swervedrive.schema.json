@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "YAGSL Swerve Drive Configuration",
+  "description": "All rotational quantities in YAGSL follow the standard FRC convention: counter-clockwise (CCW) rotation is positive. Angle motors, drive encoders, absolute encoders, and IMU yaw must be configured so that CCW motion increases their respective measurements.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["imu", "invertedIMU", "modules"],
+  "properties": {
+    "imu": {
+      "description": "Robot IMU (gyroscope & accelerometer) configuration.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "canbus"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "IMU type.",
+          "enum": [
+            "pigeon",
+            "pigeon2",
+            "canandgyro",
+            "navx3",
+            "navx",
+            "navx_usb",
+            "navx_spi",
+            "navx_onboard",
+            "navx_mxp_serial",
+            "navx_i2c",
+            "analog",
+            "adis16448",
+            "adis16470",
+            "adxrs450"
+          ]
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "IMU CAN ID or port index (should be unique if CAN)."
+        },
+        "canbus": {
+          "type": ["string", "null"],
+          "description": "Optional CAN bus name, or null for default bus."
+        }
+      }
+    },
+    "invertedIMU": {
+      "type": "boolean",
+      "description": "True if the IMU yaw must be inverted so that counter-clockwise (CCW) robot rotation increases yaw (CCW = positive)."
+    },
+    "modules": {
+      "type": "array",
+      "description": "List of module JSON filenames located in the modules directory.",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]+\\.json$",
+        "description": "Filename of a module JSON (e.g., frontleft.json)."
+      },
+      "minItems": 1
+    }
+  }
+}

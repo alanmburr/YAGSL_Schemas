@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "YAGSL Module Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "location",
+    "absoluteEncoderOffset",
+    "drive",
+    "angle",
+    "inverted",
+    "encoder",
+    "absoluteEncoderInverted"
+  ],
+  "properties": {
+    "location": {
+      "type": "object",
+      "description": "Module location in inches from robot center (of frame). front = +X (forward), left = +Y (left).",
+      "additionalProperties": false,
+      "required": ["front", "left"],
+      "properties": {
+        "front": {
+          "type": "number",
+          "description": "Inches forward (+X) from robot center (of frame)."
+        },
+        "left": {
+          "type": "number",
+          "description": "Inches left (+Y) from robot center (of frame)."
+        }
+      }
+    },
+    "drive": {
+      "description": "Module drive motor configuration.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "canbus"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Drive motor type.",
+          "enum": [
+            "sparkmax_neo",
+            "sparkmax_neo550",
+            "sparkmax_vortex",
+            "sparkmax_minion",
+            "sparkflex_vortex",
+            "sparkflex_neo",
+            "sparkflex_neo550",
+            "sparkflex_minion",
+            "nova_neo",
+            "nova_neo550",
+            "nova_vortex",
+            "nova_minion",
+            "falcon",
+            "falcon500foc",
+            "krakenx44",
+            "krakenx60",
+            "krakenx60foc",
+            "talonfxs_neo",
+            "talonfxs_neo550",
+            "talonfxs_vortex",
+            "talonfxs_minion",
+            "sparkmax_brushed",
+            "talonsrx"
+          ]
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Drive motor CAN ID (should be unique across robot)."
+        },
+        "canbus": {
+          "type": ["string", "null"],
+          "description": "Optional CAN bus name, or null for default bus."
+        }
+      }
+    },
+    "angle": {
+      "description": "Module angle motor configuration.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "canbus"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Angle motor type.",
+          "enum": [
+            "sparkmax_neo",
+            "sparkmax_neo550",
+            "sparkmax_vortex",
+            "sparkmax_minion",
+            "sparkflex_vortex",
+            "sparkflex_neo",
+            "sparkflex_neo550",
+            "sparkflex_minion",
+            "nova_neo",
+            "nova_neo550",
+            "nova_vortex",
+            "nova_minion",
+            "falcon",
+            "falcon500foc",
+            "krakenx44",
+            "krakenx60",
+            "krakenx60foc",
+            "talonfxs_neo",
+            "talonfxs_neo550",
+            "talonfxs_vortex",
+            "talonfxs_minion",
+            "sparkmax_brushed",
+            "talonsrx"
+          ]
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Angle motor CAN ID (should be unique across robot)."
+        },
+        "canbus": {
+          "type": ["string", "null"],
+          "description": "Optional CAN bus name, or null for default bus."
+        }
+      }
+    },
+    "inverted": {
+      "description": "Module drive & angle motor inversions.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angle", "drive"],
+      "properties": {
+        "angle": {
+          "type": "boolean",
+          "description": "True if the angle motor must be inverted so that counter-clockwise (CCW) rotation of the module increases the module angle. CCW = positive."
+        },
+        "drive": {
+          "type": "boolean",
+          "description": "True if drive motor output is inverted."
+        }
+      }
+    },
+    "encoder": {
+      "description": "Module absolute encoder configuration.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "canbus"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Absolute encoder type (e.g., cancoder)."
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Encoder CAN ID (should be unique across robot)."
+        },
+        "canbus": {
+          "type": ["string", "null"],
+          "description": "Optional CAN bus name, or null for default bus."
+        }
+      }
+    },
+    "absoluteEncoderOffset": {
+      "type": "number",
+      "description": " This value must be measured when the wheel is pointed exactly forward (+X direction) and the bevel gear is parallel to the X-axis with the bevel facing left. This establishes the module's mechanical zero."
+    },
+    "absoluteEncoderInverted": {
+      "type": "boolean",
+      "description": "True if the absolute encoder must be inverted so that counter-clockwise (CCW) rotation increases the reported angle."
+    }
+  }
+}

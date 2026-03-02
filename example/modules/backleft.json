@@ -1,0 +1,28 @@
+{
+  "$schema": "../../module.schema.json",
+  "location": {
+    "front": -11.15625,
+    "left": 10.0625
+  },
+  "absoluteEncoderOffset": 259.2774,
+  "drive": {
+    "type": "sparkflex_vortex",
+    "id": 8,
+    "canbus": null
+  },
+  "angle": {
+    "type": "sparkflex_vortex",
+    "id": 7,
+    "canbus": null
+  },
+  "inverted": {
+    "angle": true,
+    "drive": false
+  },
+  "encoder": {
+    "type": "cancoder",
+    "id": 10,
+    "canbus": null
+  },
+  "absoluteEncoderInverted": false
+}

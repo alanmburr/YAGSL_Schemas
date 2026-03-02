@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "YAGSL Controller Properties",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["angleJoystickRadiusDeadband", "heading"],
+  "properties": {
+    "angleJoystickRadiusDeadband": {
+      "type": "number",
+      "description": "Deadband radius for angle joystick (0-1, unitless)."
+    },
+    "heading": {
+      "description": "Heading PID",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p", "i", "d"],
+      "properties": {
+        "p": { "type": "number", "description": "Heading P gain." },
+        "i": { "type": "number", "description": "Heading I gain." },
+        "d": { "type": "number", "description": "Heading D gain." }
+      }
+    }
+  }
+}
